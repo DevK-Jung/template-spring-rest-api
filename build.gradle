@@ -1,50 +1,5 @@
-plugins {
-    id 'java'
-    id 'org.springframework.boot' version '3.4.1' apply false
-    id 'io.spring.dependency-management' version '1.1.7' apply false
-}
-
-group = 'com.kjung'
-version = '0.0.1-SNAPSHOT'
-
-java {
-    toolchain {
-        languageVersion = JavaLanguageVersion.of(17)
-    }
-}
-
-allprojects { // 루트를 포함한 전체 프로젝트 설정
-    repositories {
-        mavenCentral()
-    }
-}
-
-subprojects {
-    apply plugin: 'java'
-    apply plugin: 'org.springframework.boot'
-    apply plugin: 'io.spring.dependency-management'
-
-    configurations {
-        compileOnly {
-            extendsFrom annotationProcessor
-        }
-    }
-
-    dependencies {
-        implementation 'org.springframework.boot:spring-boot-starter'
-        compileOnly 'org.projectlombok:lombok'
-
-        testImplementation 'org.springframework.boot:spring-boot-starter-test'
-        testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
-        annotationProcessor 'org.projectlombok:lombok'
-    }
-
-    tasks.named('test') {
-        useJUnitPlatform()
-    }
-}
-
-
-dependencies {
-
-}
+// 루트 프로젝트에는 코드가 없다.
+// 공통 빌드 규칙은 buildSrc 의 컨벤션 플러그인에 있다.
+//   - boilerplate.java-conventions    : Java 25 toolchain, BOM, Lombok, 테스트, Spotless
+//   - boilerplate.library-conventions : libs/** (java-library, AutoConfiguration, jar 이름)
+//   - boilerplate.app-conventions     : apps/** (Spring Boot 플러그인, bootRun)

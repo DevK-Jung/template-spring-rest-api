@@ -1,7 +1,19 @@
-rootProject.name = 'SpringRestBoilerplate'
+plugins {
+    // Java toolchain(25)이 로컬에 없으면 자동으로 내려받는다.
+    id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
+}
 
-include 'module-api'
-include 'module-common'
-include 'module-infra:file'
-include 'module-infra:email'
-include 'module-infra:http-client'
+rootProject.name = 'spring-rest-boilerplate'
+
+// 실행 애플리케이션: 필요한 libs 만 골라서 의존한다.
+include 'apps:api-sample'
+include 'apps:minimal-sample'
+
+// 공유 라이브러리: 모두 Spring Boot AutoConfiguration. 의존성에 추가하면 활성화된다.
+include 'libs:common:core'
+include 'libs:common:web'
+include 'libs:common:security'
+include 'libs:common:jpa'
+include 'libs:infra:storage'
+include 'libs:infra:mail'
+include 'libs:infra:http-client'
